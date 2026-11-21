@@ -1,6 +1,6 @@
 
 
-@endpoint = http://localhost:3000/api/v1/cars
+@endpoint = http://localhost:3000/cars
 
 
 
@@ -9,14 +9,14 @@
 # @name postACar
 POST {{endpoint}} HTTP/1.1
 content-type: application/json
-x-api-key: blahblah
+# x-api-key: blahblah
 
-
-{ "test" : "papapopope",
-  "make" : "mip",
-  "model" : "map",
+{ 
+  "make" : "",
+  "model" : "faaa",
   "year" : 2000
-  }
+}
+  
 
 ###
 
@@ -27,15 +27,20 @@ GET http://localhost:3000/ping HTTP/1.1
 content-type: application/json
 x-api-key: blahblah
 
-
+###
+Get {{endpoint}} HTTP/1.1
+# x-api-key: blahblah
+content-type: application/json
 
 ###
 GET  {{endpoint}} HTTP/3.0
 content-type: application/json
 x-api-key: blahblah
 
+
+
 ###
-GET  {{endpoint}}/6acabf59da8e694b68083e2f HTTP/3.0
+GET  {{endpoint}}/6b00c551eb4d46264bb87654 HTTP/3.0
 content-type: application/json
 x-api-key: blahblah
 

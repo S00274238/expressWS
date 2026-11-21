@@ -8,6 +8,7 @@ import {carParamsSchema, createCarZSchema, updateCarZSchema}  from '../models/ca
 const router = Router();
 const carController = new CarController();
 
+router.get('/cars', carController.getAllCars);
 router.get('/', authenticateKey, carController.getAllCars)
 // router.post('/', authenticateKey, carController.createCar);
 router.get('/:id', carController.getCarById);

@@ -8,12 +8,13 @@ import { myLogger } from './middleware/logger.middleware';
 import { swaggerSpec } from "./config/swagger";
 import swaggerUi from 'swagger-ui-express';
 import { errorHandler } from "./middleware/errorHandler.middleware";
-
+import cors from 'cors';
 
 // const PORT = env.port
 
 const app: Application = express();
 app.use(myLogger);
+app.use(cors());
 
 
 
@@ -27,13 +28,14 @@ app.use(myLogger);
 // }
 // startServer();
 app.use(express.json());
-app.use('/api/v1/cars', carRoutes);
+app.use('/cars', authenticateKey, carRoutes);
 app.use('/api/v1/cars', authenticateKey, carRoutes);
 app.use(
   '/api-docs',
   swaggerUi.serve,
   swaggerUi.setup(swaggerSpec)
 );
+
 
 
 
@@ -56,14 +58,20 @@ app.get('/Borya', myLogger, async (_req : Request, res: Response) => {
     });
 });
 
-app.get("/pong", (_req : Request, res: Response) => {
+app.get("/pong", (_req : Request, _res: Response) => {
     console.log("Received request to /pong");
     throw new Error("Simulated error in /pong route");
 });
 
-app.get("/pung", async (_req : Request, res: Response) => {
+app.get("/pung", async (_req : Request, _res: Response) => {
     console.log("Received request to /pung");
      throw new Error("Simulated error in /pung route");
+});
+
+app.get("/cars", async (_req : Request, res: Response) => {
+    res.json({
+    message: "this is cars",
+    });
 });
 
 app.use(errorHandler);
