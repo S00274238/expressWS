@@ -9,6 +9,8 @@ import { swaggerSpec } from "./config/swagger";
 import swaggerUi from 'swagger-ui-express';
 import { errorHandler } from "./middleware/errorHandler.middleware";
 import cors from 'cors';
+import authRoutes from './routes/auth';
+
 
 // const PORT = env.port
 
@@ -36,6 +38,8 @@ app.use(
   swaggerUi.setup(swaggerSpec)
 );
 
+app.use('/api/v1/auth', authRoutes);
+// ... the rest of app.ts
 
 
 
@@ -73,6 +77,9 @@ app.get("/cars", async (_req : Request, res: Response) => {
     message: "this is cars",
     });
 });
+
+
+
 
 app.use(errorHandler);
 
