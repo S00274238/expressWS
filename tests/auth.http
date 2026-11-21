@@ -13,8 +13,13 @@ content-type: application/json
 }
   
 ###
-Get {{endpoint}}/login HTTP/1.1
+POST  {{endpoint}}/login HTTP/1.1
 content-type: application/json
+
+{
+    "email" : "user@exampleee.com",
+    "password" : "password123"
+}
 
 ###
 GET  {{endpoint}}/login HTTP/3.0
