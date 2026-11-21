@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { CarController } from '../controllers/cars';
-import { authenticateKey } from '../middleware/auth.middleware';
+import { authenticateJWT, authenticateKey } from '../middleware/auth.middleware';
 import {validate} from '../middleware/validate.middleware';
 import {carParamsSchema, createCarZSchema, updateCarZSchema}  from '../models/cars';
 
@@ -16,5 +16,6 @@ router.get('/:id', validate(carParamsSchema),carController.getCarById);
 router.put('/:id', validate(updateCarZSchema), carController.updateCar);
 router.delete('/:id', carController.deleteCar);
 router.post('/', validate(createCarZSchema), carController.createCar);
+router.delete('/:id', authenticateJWT, validate(carParamsSchema), carController.deleteCar);
 
 export default router;
