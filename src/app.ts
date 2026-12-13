@@ -10,6 +10,7 @@ import swaggerUi from 'swagger-ui-express';
 import { errorHandler } from "./middleware/errorHandler.middleware";
 import cors from 'cors';
 import authRoutes from './routes/auth';
+import cookieParser from 'cookie-parser';
 
 
 // const PORT = env.port
@@ -20,8 +21,8 @@ app.use(cors({
     origin: 'http://localhost:4200',
     credentials: true
 }))
-
 app.use(cookieParser());
+
 
 
 
@@ -92,7 +93,4 @@ app.use(errorHandler);
 
 export { app };
 
-function cookieParser(): any {
-    throw new Error("Function not implemented.");
-}
 

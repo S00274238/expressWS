@@ -4,8 +4,8 @@ POST {{endpoint}}/auth/register HTTP/1.1
 content-type: application/json
 
 {
-    "name": "fdf",
-    "email": "una2@example.com",
+    "name": "fdfff",
+    "email": "una3@example.com",
     "password": "pasadfdfdfsdf"
 }
 
@@ -16,7 +16,7 @@ POST {{endpoint}}/auth/login HTTP/1.1
 content-type: application/json
 
 {
-    "email": "una2@example.com",
+    "email": "una3@example.com",
     "password": "pasadfdfdfsdf"
 }
 ###
@@ -31,3 +31,16 @@ Authorization: Bearer {{accessToken}}
  
 GET {{endpoint}}/auth/me HTTP/1.1
 Authorization: Bearer {{accessToken}}
+
+
+
+@cookieValue = {{login.response.headers.Set-Cookie}}
+
+###
+POST {{endpoint}}/auth/refresh HTTP/1.1
+Cookie: {{cookieValue}}
+
+###
+POST {{endpoint}}/auth/logout HTTP/1.1
+Cookie: {{cookieValue}}
+
